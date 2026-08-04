@@ -1,0 +1,124 @@
+@import './tokens.css';
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--c-ivory);
+  color: var(--c-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  letter-spacing: var(--ls-body);
+  line-height: 1.6;
+  transition: background var(--dur-med) var(--ease-editorial),
+    color var(--dur-med) var(--ease-editorial);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.08;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+/* Focus visibility kept intact everywhere — never remove outlines outright */
+:focus-visible {
+  outline: 2px solid var(--c-champagne-deep);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-champagne-deep);
+  margin-bottom: var(--sp-2);
+}
+
+.hairline {
+  border: none;
+  border-top: 1px solid var(--c-hairline);
+  margin: var(--sp-5) 0;
+}
+
+.container {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  padding: var(--sp-6) 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  border: 1px solid var(--c-text-primary);
+  background: transparent;
+  color: var(--c-text-primary);
+  padding: 0.85em 1.8em;
+  font-size: var(--fs-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background var(--dur-fast) var(--ease-editorial),
+    color var(--dur-fast) var(--ease-editorial);
+}
+
+.btn:hover {
+  background: var(--c-text-primary);
+  color: var(--c-ivory);
+}
+
+.btn-ghost {
+  border-color: var(--c-hairline);
+}
+
+/* Utility: reveal-on-scroll target, toggled by the useReveal hook */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--dur-slow) var(--ease-editorial),
+    transform var(--dur-slow) var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

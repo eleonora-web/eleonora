@@ -1,0 +1,71 @@
+/*
+  ELEONORA — Design tokens
+  Palette: champagne / obsidian / ivory (per brand brief), plus a deep-charcoal
+  state used only when the Menswear line is active, and a bronze hairline used
+  for the "editorial" rules that separate sections instead of cards/shadows.
+*/
+
+:root {
+  /* Color */
+  --c-obsidian: #14100f;         /* near-black, warm */
+  --c-obsidian-soft: #201b19;
+  --c-ivory: #f4efe6;
+  --c-ivory-dim: #e8dfd0;
+  --c-champagne: #cdb692;
+  --c-champagne-deep: #a98f65;
+  --c-charcoal-deep: #242020;    /* menswear mode background */
+  --c-hairline: rgba(205, 182, 146, 0.35);
+  --c-text-primary: var(--c-obsidian);
+  --c-text-on-dark: var(--c-ivory);
+  --c-text-muted: #6f6558;
+
+  /* Typography */
+  --font-display: 'Playfair Display', 'Bodoni Moda', Georgia, serif;
+  --font-body: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+
+  --fs-hero: clamp(2.75rem, 6vw, 6rem);
+  --fs-h1: clamp(2.1rem, 4vw, 3.5rem);
+  --fs-h2: clamp(1.5rem, 2.6vw, 2.25rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: 0.8rem;
+
+  --ls-eyebrow: 0.28em;
+  --ls-body: 0.01em;
+
+  /* Spacing (8px base) */
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 2.5rem;
+  --sp-5: 4rem;
+  --sp-6: 6.5rem;
+  --sp-7: 10rem;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 220ms;
+  --dur-med: 480ms;
+  --dur-slow: 1100ms;
+
+  /* Layout */
+  --content-max: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* Menswear "mode" — applied as a class on <body> when that section is active,
+   per the brief's request for a subtle deep-charcoal shift. */
+body.mode-menswear {
+  --c-ivory: var(--c-charcoal-deep);
+  --c-ivory-dim: #2c2725;
+  --c-text-primary: var(--c-ivory);
+  --c-text-muted: #b8ab97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-med: 1ms;
+    --dur-slow: 1ms;
+  }
+}
